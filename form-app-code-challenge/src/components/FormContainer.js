@@ -10,23 +10,16 @@ import SubmissionStatus from './SubmissionStatus';
 // - Form submission
 // - Conditional rendering
 
-const FormContainer = () => {
-  // TODO: Implement state management for the form
-  // 1. Create state for form data
-  // 2. Create state for form errors
-  // 3. Create state for submission status
-  // 4. Create state for loading state during submission
-  
-  // Example initial state structure
-  const [formData, setFormData] = useState({
-    // Personal Information section
-    personalInfo: {
+const initialValues = {
       name: '',
       email: '',
-      phone: ''
-    },
-    // Add more sections as needed
-  });
+      phone: '',
+      username: '',
+      password: ''
+};
+
+const FormContainer = () => {
+  const [formData, setFormData] = useState(initialValues);
   
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -49,7 +42,9 @@ const FormContainer = () => {
     e.preventDefault();
     
     // TODO: Add validation logic
-    
+    if (!formData.name || !formData.email || !formData.phone || !formData.username || !formData.password) return;
+
+
     setIsSubmitting(true);
     
     // Simulate API call
@@ -64,19 +59,16 @@ const FormContainer = () => {
     }, 2000);
   };
   
-  // TODO: Implement form reset
-  // Create a function to reset the form after submission
-  
   const handleReset = () => {
-    // TODO: Reset form state and submission status
+    setFormData(initialValues);
+    setErrors({});
+    setIsSubmitting(false);
     setSubmissionStatus(null);
   };
   
-  // TODO: Implement change handlers
-  // Create functions to handle changes to form fields
-  
-  const handleChange = (e) => {
+  const handleChange = (name, value) => {
     // TODO: Update form data based on input changes
+    setFormData((v) => ({ ...v, [name]: value }));
   };
   
   // If we have a submission status, show only that
@@ -98,17 +90,60 @@ const FormContainer = () => {
           <FormField
             label="Name"
             name="name"
-            value={formData.personalInfo.name}
-            onChange={handleChange}
+            type='text'
+            value={formData.name}
+            onChange={(e) => handleChange("name", e.target.value)}
             required
             error={errors.name}
             placeholder="John Doe"
           />
-          
-          {/* TODO: Add more form fields */}
+
+          <FormField
+            label="Email"
+            name="email"
+            type='email'
+            value={formData.email}
+            onChange={(e) => handleChange("email", e.target.value)}
+            required
+            error={errors.email}
+            placeholder="johndoe@gmail.com"
+          />
+
+          <FormField
+            label="Phone"
+            name="phone"
+            type='number'
+            value={formData.phone}
+            onChange={(e) => handleChange("phone", e.target.value)}
+            required
+            error={errors.name}
+            placeholder="John Doe"
+          />
         </FormSection>
-        
-        {/* TODO: Add more form sections */}
+
+        <FormSection>
+          <FormField
+            label="Username"
+            name="username"
+            type='text'
+            value={formData.username}
+            onChange={(e) => handleChange("username", e.target.value)}
+            required
+            error={errors.username}
+            placeholder="JohnDoe99"
+          />
+
+          <FormField
+            label="Password"
+            name="password"
+            type="password"
+            value={formData.password}
+            onChange={(e) => handleChange("password", e.target.value)}
+            required
+            error={errors.password}
+            placeholder="Password"
+          />
+        </FormSection>
         
         <div className="form-actions">
           <button 

@@ -12,6 +12,7 @@ import React from 'react';
 // - options: Options for select and radio inputs
 // - placeholder: Placeholder text
 
+
 const FormField = ({ 
   label, 
   type = 'text', 
@@ -33,20 +34,66 @@ const FormField = ({
       <label htmlFor={name}>{label}{required && <span className="required">*</span>}</label>
       
       {/* Render the appropriate input based on type */}
-      {type === 'text' && (
-        <input
-          type="text"
-          id={name}
-          name={name}
-          value={value}
-          onChange={onChange}
-          required={required}
-          placeholder={placeholder}
-          className={error ? 'error' : ''}
-        />
-      )}
-      
-      {/* TODO: Add support for other input types */}
+      {(() => {
+        switch (type) {
+          case 'text':
+            return (
+              <input
+                type="text"
+                id={name}
+                name={name}
+                value={value}
+                onChange={onChange}
+                required={required}
+                placeholder={placeholder}
+                className={error ? 'error' : ''}
+              />
+            )
+          case 'password':
+            return (
+              <input
+                type="password"
+                id={name}
+                name={name}
+                value={value}
+                onChange={onChange}
+                required={required}
+                placeholder={placeholder}
+                className={error ? 'error' : ''}
+              />
+            )
+          case 'email':
+            return (
+              <input
+                type="email"
+                id={name}
+                name={name}
+                value={value}
+                onChange={onChange}
+                required={required}
+                placeholder={placeholder}
+                className={error ? 'error' : ''}
+              />
+            )
+          case 'number':
+            return (
+              <input
+                type="number"
+                id={name}
+                name={name}
+                value={value}
+                onChange={onChange}
+                required={required}
+                placeholder={placeholder}
+                className={error ? 'error' : ''}
+              />
+            )
+          default:
+            return (
+              <div></div>
+            )
+        }
+      })()}
       
       {error && <div className="error-message">{error}</div>}
     </div>
